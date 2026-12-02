@@ -44,7 +44,7 @@ export default function Achievements() {
             Achievements & Awards ({achievements.length})
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Celebrate hackathon wins, academic honors, open-source milestones, and leadership awards.
+            Keep a dated record of a result you want to remember.
           </p>
         </div>
 
@@ -78,7 +78,7 @@ export default function Achievements() {
       {filteredAchievements.length === 0 ? (
         <EmptyState
           title="No achievements logged"
-          description="Record your competition victories, Dean's list honors, and hackathon awards."
+          description="Add a result or try a different search."
           actionText="Add Achievement"
           onAction={() => {
             setEditingAchievement(null);
@@ -115,6 +115,7 @@ export default function Achievements() {
 
                 <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
                   <div className="space-y-2">
+                    {!ach.imageUrl && <small>{ach.category}</small>}
                     <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 font-sans leading-snug">
                       {ach.title}
                     </h3>

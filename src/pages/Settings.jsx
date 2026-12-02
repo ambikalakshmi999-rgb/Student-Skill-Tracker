@@ -86,10 +86,10 @@ export default function Settings() {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight font-sans">
-          Preferences & Data Management
+          Settings
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Customize UI theme, backup portfolio database, or restore default state.
+          Choose a theme or move your notebook to another browser.
         </p>
       </div>
 
@@ -98,7 +98,7 @@ export default function Settings() {
         <div className="flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
           <Sliders className="w-5 h-5 text-indigo-500" />
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            Appearance & Mode
+            Appearance
           </h2>
         </div>
 
@@ -136,7 +136,7 @@ export default function Settings() {
         <div className="flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
           <Download className="w-5 h-5 text-purple-500" />
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            Data Backup & Portability
+            Backups
           </h2>
         </div>
 
@@ -191,11 +191,11 @@ export default function Settings() {
         <div className="flex items-center gap-3">
           <ShieldAlert className="w-5 h-5 text-rose-500" />
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            Reset System Data
+            Restore the sample notebook
           </h2>
         </div>
         <p className="text-xs text-slate-600 dark:text-slate-400">
-          Resetting will restore default sample data across all modules (Skills, Projects, Certifications, Internships, Achievements, and Profile).
+          This replaces the profile and every record saved in this browser. Export a backup first if you want to keep your work.
         </p>
         <button
           onClick={() => {

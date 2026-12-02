@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Search, Filter, Award, ExternalLink, ShieldCheck, Edit2, Trash2, Calendar } from 'lucide-react';
+import { Plus, Search, Filter, Award, ExternalLink, Edit2, Trash2, Calendar } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import CertForm from '../components/forms/CertForm';
 import EmptyState from '../components/ui/EmptyState';
@@ -50,7 +50,7 @@ export default function Certifications() {
             Certifications & Badges ({certifications.length})
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Store verified industry credentials, cloud badges, and exam scores.
+            Save the issue date and the link your course provider gave you.
           </p>
         </div>
 
@@ -155,12 +155,6 @@ export default function Certifications() {
 
                 {/* Footer Link & Actions */}
                 <div className="pt-4 mt-4 border-t border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-emerald-500" />
-                    <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                      Verified
-                    </span>
-                  </div>
 
                   <div className="flex items-center gap-2">
                     {cert.verificationUrl && (
@@ -170,7 +164,7 @@ export default function Certifications() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline mr-2"
                       >
-                        <span>Verify</span>
+                        <span>Issuer link</span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     )}

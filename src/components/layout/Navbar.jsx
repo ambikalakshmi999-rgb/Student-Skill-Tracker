@@ -33,15 +33,12 @@ export default function Navbar({ onMobileMenuToggle, onOpenSearch }) {
           </button>
 
           <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-200">
+            <div className="w-10 h-10 rounded-xl bg-emerald-900 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-200">
               <GraduationCap className="w-6 h-6" />
             </div>
             <div className="hidden sm:block">
-              <span className="font-extrabold text-lg tracking-tight bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-800 dark:from-white dark:via-indigo-200 dark:to-slate-300 bg-clip-text text-transparent font-sans">
+              <span className="font-extrabold text-lg tracking-tight text-slate-900 dark:text-slate-100 font-sans">
                 Skill Tracker
-              </span>
-              <span className="block text-[10px] uppercase font-bold tracking-widest text-indigo-600 dark:text-indigo-400 -mt-1">
-                Student Portfolio
               </span>
             </div>
           </Link>
@@ -88,11 +85,11 @@ export default function Navbar({ onMobileMenuToggle, onOpenSearch }) {
           {currentUser || isGuest ? (
             <div className="flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-slate-800">
               <Link to="/profile" className="flex items-center gap-2 group">
-                <img
+                {displayAvatar ? <img
                   src={displayAvatar}
                   alt={displayName}
                   className="w-9 h-9 rounded-xl object-cover ring-2 ring-indigo-500/30 group-hover:ring-indigo-500 transition-all"
-                />
+                /> : <GraduationCap aria-hidden="true" className="w-7 h-7 text-emerald-700" />}
                 <div className="hidden lg:block text-left">
                   <div className="flex items-center gap-1">
                     <p className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">

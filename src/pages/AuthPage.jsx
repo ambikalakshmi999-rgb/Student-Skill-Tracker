@@ -85,25 +85,21 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-[85vh] flex items-center justify-center p-4 py-12">
-      {/* Background Decorative Mesh Blobs */}
-      <div className="gradient-blob w-[450px] h-[450px] bg-indigo-600 top-[10%] left-[15%]" />
-      <div className="gradient-blob w-[500px] h-[500px] bg-purple-600 bottom-[10%] right-[15%]" />
-
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        className="relative w-full max-w-lg glass-panel bg-white/85 dark:bg-[#0d1322]/85 border border-slate-200/80 dark:border-slate-800 rounded-3xl shadow-2xl p-8 sm:p-10 z-10 backdrop-blur-2xl"
+        className="relative w-full max-w-lg glass-panel bg-white/85 dark:bg-[#0d1322]/85 border border-slate-200/80 dark:border-slate-800 rounded-3xl shadow-sm p-8 sm:p-10 z-10 backdrop-blur-2xl"
       >
         {/* Top Logo */}
         <div className="text-center space-y-3 mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/30 mx-auto">
+          <div className="w-14 h-14 rounded-2xl bg-emerald-900 text-white flex items-center justify-center shadow-lg shadow-indigo-500/30 mx-auto">
             <GraduationCap className="w-8 h-8" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-sans tracking-tight">
             Student Skill Tracker
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-            Firebase Authenticated Student Portfolio Management System
+            Sign in with your email or open the notebook as a guest.
           </p>
         </div>
 
@@ -151,7 +147,7 @@ export default function AuthPage() {
                   <input
                     type="text"
                     required={isRegister}
-                    placeholder="Alex Rivera"
+                    placeholder="Your name"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     className="glass-input pl-10 w-full text-sm"
@@ -239,7 +235,7 @@ export default function AuthPage() {
                 <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-[11px] text-indigo-600 dark:text-indigo-400 flex items-start gap-2 mt-2">
                   <ShieldCheck className="w-4 h-4 flex-shrink-0 mt-0.5" />
                   <span>
-                    A verification email will be automatically dispatched to your inbox upon registration.
+                    After you register, check your email for a verification link.
                   </span>
                 </div>
               </motion.div>
@@ -281,7 +277,7 @@ export default function AuthPage() {
           className="w-full py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-semibold text-xs transition-all flex items-center justify-center gap-2"
         >
           <Sparkles className="w-4 h-4 text-amber-500" />
-          <span>Explore Demo as Guest</span>
+          <span>Continue as guest</span>
         </button>
       </motion.div>
 
@@ -297,7 +293,7 @@ export default function AuthPage() {
               Reset Password
             </h3>
             <p className="text-xs text-slate-500">
-              Enter your registered email address below. We'll send you a password reset verification link.
+              Enter the email address you used to register.
             </p>
             <form onSubmit={handleResetSubmit} className="space-y-4">
               <input

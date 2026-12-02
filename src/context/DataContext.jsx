@@ -9,6 +9,7 @@ import {
   initialAchievementsData,
   initialActivityLogData,
 } from '../utils/sampleData';
+import { calendarDay } from '../utils/formatters';
 import { useToast } from './ToastContext';
 
 const DataContext = createContext();
@@ -27,11 +28,11 @@ export function DataProvider({ children }) {
   const logActivity = (action, item) => {
     const newLog = {
       id: 'act-' + Date.now(),
-      date: new Date().toISOString().split('T')[0],
+      date: calendarDay(),
       action,
       item,
     };
-    setActivityLog((prev) => [newLog, ...prev.slice(0, 19)]);
+    setActivityLog((prev) => [newLog, ...prev]);
   };
 
   // --- SKILLS CRUD ---

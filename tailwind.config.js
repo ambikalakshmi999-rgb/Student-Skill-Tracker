@@ -1,3 +1,5 @@
+import colors from 'tailwindcss/colors';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -8,6 +10,7 @@ export default {
   theme: {
     extend: {
       colors: {
+        indigo: colors.teal,
         brand: {
           50: '#eef2ff',
           100: '#e0e7ff',
@@ -29,7 +32,7 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Inter', 'Outfit', 'sans-serif'],
+        sans: ['system-ui', 'sans-serif'],
       },
       backdropBlur: {
         xs: '2px',

@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import {
   Wrench,
   Code2,
@@ -31,10 +30,10 @@ export default function Dashboard() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight font-sans">
-            Analytics & Overview
+            Activity dashboard
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Real-time breakdown of technical competencies, project metrics, and activity history.
+            Counts come from the records saved in this notebook.
           </p>
         </div>
       </div>
@@ -44,7 +43,7 @@ export default function Dashboard() {
         <StatCard
           title="Total Skills"
           value={skills.length}
-          subtitle="Categorized across 8 domains"
+          subtitle={`${new Set(skills.map((skill) => skill.category)).size} categories`}
           icon={Wrench}
           color="indigo"
         />
@@ -58,7 +57,7 @@ export default function Dashboard() {
         <StatCard
           title="Certifications"
           value={certifications.length}
-          subtitle="Verified credentials"
+          subtitle="Recorded certificates"
           icon={Award}
           color="amber"
         />
@@ -70,16 +69,16 @@ export default function Dashboard() {
           color="emerald"
         />
         <StatCard
-          title="Progress Pct"
+          title="Average progress"
           value={`${progressPct}%`}
-          subtitle="Overall skill mastery"
+          subtitle="Mean of your skill estimates"
           icon={TrendingUp}
           color="cyan"
         />
         <StatCard
           title="Learning Streak"
-          value={`${streak} Days`}
-          subtitle="Active daily learning"
+          value={`${streak} ${streak === 1 ? 'day' : 'days'}`}
+          subtitle="Consecutive days with an edit"
           icon={Flame}
           color="rose"
         />
@@ -124,12 +123,12 @@ export default function Dashboard() {
             <div className="flex items-center gap-2">
               <Activity className="w-5 h-5 text-emerald-500" />
               <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                Monthly Learning Activity
+                Edits by month
               </h3>
             </div>
-            <span className="text-xs text-slate-500 font-medium">Hours vs Commits</span>
+            <span className="text-xs text-slate-500 font-medium">Last six months</span>
           </div>
-          <ActivityChart />
+          <ActivityChart activityLog={activityLog} />
         </div>
 
         {/* Recent Activities Feed */}
@@ -142,6 +141,7 @@ export default function Dashboard() {
           </div>
 
           <div className="space-y-3 max-h-[300px] overflow-y-auto pr-1">
+            {activityLog.length === 0 && <p className="text-sm text-slate-500">Your edits will appear here.</p>}
             {activityLog.slice(0, 7).map((act) => (
               <div
                 key={act.id}
