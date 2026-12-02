@@ -39,7 +39,6 @@ export function AuthProvider({ children }) {
       // Update display name
       await updateProfile(res.user, {
         displayName: fullName,
-        photoURL: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400',
       });
       // Send Email Verification
       await sendEmailVerification(res.user);

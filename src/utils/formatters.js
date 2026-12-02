@@ -3,7 +3,8 @@ export const formatDate = (dateString) => {
   if (dateString.toLowerCase() === 'perpetual') return 'Perpetual (No Expiry)';
   try {
     const options = { year: 'numeric', month: 'short', day: 'numeric' };
-    return new Date(dateString).toLocaleDateString(undefined, options);
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(dateString) ? new Date(dateString + 'T12:00:00') : new Date(dateString);
+    return date.toLocaleDateString(undefined, options);
   } catch (e) {
     return dateString;
   }
@@ -15,11 +16,39 @@ export const calculateOverallProgress = (skills = []) => {
   return Math.round(total / skills.length);
 };
 
-export const calculateStreak = (activityLog = []) => {
-  // Simple streak counter based on recent activity log items or default 14-day streak
-  if (!activityLog.length) return 14;
-  return Math.max(14, activityLog.length * 3 + 2);
-};
+export function calendarDay(date = new Date()) {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+export function calculateStreak(activityLog = [], now = new Date()) {
+  const dates = new Set(activityLog.map((entry) => entry.date));
+  const cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
+  if (!dates.has(calendarDay(cursor))) cursor.setDate(cursor.getDate() - 1);
+  let streak = 0;
+  while (dates.has(calendarDay(cursor))) {
+    streak += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+}
+
+export function monthlyEntryCounts(activityLog = [], now = new Date()) {
+  const counts = new Map();
+  for (const { date } of activityLog) {
+    if (typeof date !== 'string') continue;
+    const month = date.slice(0, 7);
+    counts.set(month, (counts.get(month) || 0) + 1);
+  }
+  return Array.from({ length: 6 }, (_, i) => {
+    const date = new Date(now.getFullYear(), now.getMonth() - 5 + i, 1);
+    return {
+      month: date.toLocaleDateString(undefined, { month: 'short' }),
+      entries: counts.get(calendarDay(date).slice(0, 7)) || 0,
+    };
+  });
+}
 
 export const getSkillLevelBadgeColor = (level) => {
   switch (level?.toLowerCase()) {

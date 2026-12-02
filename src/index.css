@@ -3,93 +3,33 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply bg-slate-50 text-slate-900 dark:bg-[#080c14] dark:text-slate-100 font-sans antialiased min-h-screen selection:bg-indigo-500 selection:text-white;
-  }
+  body { @apply min-h-screen bg-stone-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100; }
+  :focus-visible { outline: 2px solid #488674; outline-offset: 3px; }
 }
 
-/* Custom Glassmorphism Classes */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(229, 231, 235, 0.8);
+@layer components {
+  .glass-panel, .glass-card { @apply border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900; }
+  .glass-card-hover:hover { @apply border-slate-400 dark:border-slate-500; }
+  .glass-input { @apply rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100; }
 }
 
-.dark .glass-panel {
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.glass-card {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-}
-
-.dark .glass-card {
-  background: rgba(17, 24, 39, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
-}
-
-.glass-card-hover {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.glass-card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px -4px rgba(99, 102, 241, 0.2);
-}
-
-.dark .glass-card-hover:hover {
-  box-shadow: 0 12px 30px -4px rgba(99, 102, 241, 0.25);
-  border-color: rgba(99, 102, 241, 0.4);
-}
-
-.glass-input {
-  @apply bg-white/70 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all duration-200;
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(156, 163, 175, 0.4);
-  border-radius: 9999px;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(75, 85, 99, 0.4);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.6);
-}
-
-/* Glowing Mesh Orbs */
-.gradient-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  pointer-events: none;
-  opacity: 0.25;
-  z-index: 0;
-}
-
-.dark .gradient-blob {
-  opacity: 0.15;
-}
+.notebook { --ink: #274c43; --rule: #c5cec4; --paper: #f7f6ef; color: #202f2b; }
+.dark .notebook { --ink: #a3d5c2; --rule: #455652; --paper: #182523; color: #e7eee8; }
+.notebook-heading { border-top: 4px solid var(--ink); border-bottom: 1px solid var(--rule); padding: clamp(1.4rem,4vw,3rem); background: var(--paper); }
+.notebook-heading h1 { font: 500 clamp(2.5rem,6vw,5rem)/1.05 Georgia, serif; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.notebook-heading p { margin-bottom: .65rem; color: var(--ink); }
+.notebook h2 { font: 500 1.7rem/1.15 Georgia, serif; margin-bottom: 1rem; }
+.notebook h3 { font-size: 1.08rem; font-weight: 650; margin-bottom: .3rem; }
+.notebook p { line-height: 1.65; max-width: 65ch; }
+.notebook small { display: block; margin-top: .65rem; color: var(--ink); }
+.notebook a { display: inline-flex; align-items: center; gap: .5rem; color: var(--ink); font-weight: 600; }
+.notebook a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.notebook .notebook-action { background: #274c43; color: #fff; padding: .65rem 1rem; border-radius: .3rem; margin-top: 1.35rem; }
+.notebook-columns { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(1.5rem,4vw,3rem); padding: 2rem 0; }
+.notebook article { padding: .3rem 0 1rem; overflow-wrap: anywhere; }
+.notebook li { border-bottom: 1px solid var(--rule); }
+.notebook li a { width: 100%; justify-content: space-between; padding: .5rem 0; }
+.notebook li span { font-variant-numeric: tabular-nums; }
+.notebook-last { padding: 1.5rem 0; border-top: 1px solid var(--rule); }
+.notebook-last p + p, .notebook-last a { margin-top: .75rem; }
+@media (max-width: 650px) { .notebook-columns { grid-template-columns: 1fr; } }

@@ -22,13 +22,6 @@ export default function Profile() {
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState(profile);
 
-  const avatars = [
-    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400',
-    'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=400',
-    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400',
-    'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=400',
-  ];
-
   const handleAvatarFileChange = (e) => {
     const file = e.target.files[0];
     if (file) {
@@ -94,11 +87,11 @@ export default function Profile() {
         {/* Left Side: Visual Profile Card */}
         <div className="glass-card p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 text-center space-y-6">
           <div className="relative inline-block">
-            <img
+            {formData.avatar ? <img
               src={formData.avatar}
               alt={formData.name}
               className="w-32 h-32 rounded-3xl object-cover ring-4 ring-indigo-500/30 mx-auto shadow-xl"
-            />
+            /> : <GraduationCap aria-label="Student profile" className="mx-auto h-24 w-24 rounded-xl bg-emerald-50 p-5 text-emerald-800" />}
             {isEditing && (
               <label className="absolute bottom-0 right-0 p-2 bg-indigo-600 text-white rounded-xl cursor-pointer hover:bg-indigo-700 shadow-lg transition-transform hover:scale-110">
                 <Upload className="w-4 h-4" />
@@ -125,16 +118,16 @@ export default function Profile() {
             <div className="flex items-center gap-2.5">
               <GraduationCap className="w-4 h-4 text-indigo-500 flex-shrink-0" />
               <span>
-                {profile.college} ({profile.year})
+                {[profile.college, profile.year].filter(Boolean).join(' · ') || 'College details pending'}
               </span>
             </div>
             <div className="flex items-center gap-2.5">
               <Mail className="w-4 h-4 text-purple-500 flex-shrink-0" />
-              <span className="truncate">{profile.email}</span>
+              <span className="truncate">{profile.email || 'No email added'}</span>
             </div>
             <div className="flex items-center gap-2.5">
               <Phone className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-              <span>{profile.phone}</span>
+              <span>{profile.phone || 'No phone added'}</span>
             </div>
           </div>
 
@@ -356,7 +349,7 @@ export default function Profile() {
           ) : (
             <div className="space-y-6">
               <h3 className="text-xl font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-3">
-                Bio & Academic Context
+                About the student
               </h3>
 
               <div className="prose dark:prose-invert max-w-none text-sm text-slate-600 dark:text-slate-300 leading-relaxed">

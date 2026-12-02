@@ -4,16 +4,17 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Code2, Award, Briefcase, Trophy, Wrench, X } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 
-export default function SearchModal({ isOpen, onClose }) {
+export default function SearchModal({ isOpen, onClose, onOpen }) {
   const [query, setQuery] = useState('');
   const { skills, projects, certifications, internships, achievements } = useData();
   const navigate = useNavigate();
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
+      if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
-        isOpen ? onClose() : null;
+        if (isOpen) onClose();
+        else onOpen();
       }
       if (e.key === 'Escape' && isOpen) {
         onClose();
@@ -21,7 +22,7 @@ export default function SearchModal({ isOpen, onClose }) {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, onOpen]);
 
   if (!isOpen) return null;
 

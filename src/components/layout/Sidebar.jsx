@@ -24,7 +24,7 @@ const navItems = [
   { name: 'Internships', path: '/internships', icon: Briefcase },
   { name: 'Achievements', path: '/achievements', icon: Trophy },
   { name: 'Profile', path: '/profile', icon: User },
-  { name: 'Authentication', path: '/auth', icon: Lock },
+  { name: 'Account', path: '/auth', icon: Lock },
   { name: 'Settings', path: '/settings', icon: Settings },
   { name: 'About', path: '/about', icon: Info },
 ];
@@ -51,6 +51,7 @@ export default function Sidebar({ isMobileOpen, onMobileClose }) {
           <span className="font-bold text-slate-800 dark:text-slate-200">Navigation Menu</span>
           <button
             onClick={onMobileClose}
+            aria-label="Close navigation"
             className="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
           >
             <X className="w-5 h-5" />
@@ -70,7 +71,7 @@ export default function Sidebar({ isMobileOpen, onMobileClose }) {
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 ${
                     isActive
-                      ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/25 font-semibold'
+                      ? 'bg-emerald-900 text-white dark:bg-emerald-800 font-semibold'
                       : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100'
                   }`
                 }
@@ -82,15 +83,6 @@ export default function Sidebar({ isMobileOpen, onMobileClose }) {
           })}
         </nav>
 
-        {/* Sidebar Footer Widget */}
-        <div className="p-4 m-3 rounded-xl bg-gradient-to-br from-indigo-500/10 to-purple-500/10 border border-indigo-500/20 text-center">
-          <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
-            Firebase Auth Enabled
-          </p>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-            Student Skill Tracker
-          </p>
-        </div>
       </aside>
     </>
   );

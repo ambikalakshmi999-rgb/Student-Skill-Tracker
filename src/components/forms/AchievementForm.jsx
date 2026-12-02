@@ -53,14 +53,7 @@ export default function AchievementForm({ isOpen, onClose, onSubmit, initialData
       return;
     }
 
-    const defaultImg =
-      formData.imageUrl ||
-      'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=600';
-
-    onSubmit({
-      ...formData,
-      imageUrl: defaultImg,
-    });
+    onSubmit(formData);
     onClose();
   };
 

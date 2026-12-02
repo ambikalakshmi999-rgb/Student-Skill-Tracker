@@ -43,7 +43,7 @@ export default function Internships() {
             Internships & Experience ({internships.length})
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Track professional work experience, company roles, and key achievements.
+            Record where you worked and one task you handled.
           </p>
         </div>
 
@@ -77,7 +77,7 @@ export default function Internships() {
       {filteredInternships.length === 0 ? (
         <EmptyState
           title="No internships logged"
-          description="Log your software engineering, research, or product internships to showcase real-world impact."
+          description="Add a placement or try a different search."
           actionText="Add Internship"
           onAction={() => {
             setEditingInternship(null);
